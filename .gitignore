@@ -1,0 +1,17 @@
+venv/
+.venv/
+
+__pycache__/
+*.pyc
+
+.vscode/
+
+historial/*.csv
+
+imagenes/*
+
+reportes/*
+
+mejor_modelo_resnet50.keras
+
+.streamlit/
