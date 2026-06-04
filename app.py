@@ -86,6 +86,8 @@ def cargar_modelo():
 
     return modelo
 
+model = cargar_modelo()
+
 def generar_pdf(
 
     fecha,
