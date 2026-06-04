@@ -36,21 +36,55 @@ st.set_page_config(
 @st.cache_resource
 def cargar_modelo():
 
-    url = "https://drive.google.com/file/d/1NcxTUa9h2uksn1czbdlg9d1X0XJgGJfX/view?usp=sharing"
+    file_id = "1NcxTUa9h2uksn1czbdlg9d1X0XJgGJfX"
 
-    gdown.download(
-        url,
-        "mejor_modelo_resnet50.keras",
-        quiet=False
+    url = f"https://drive.google.com/uc?id={file_id}"
+
+    if not os.path.exists(
+        "mejor_modelo_resnet50.keras"
+    ):
+
+        st.write("Descargando modelo...")
+
+        gdown.download(
+            url,
+            "mejor_modelo_resnet50.keras",
+            quiet=False
+        )
+
+    st.write(
+        "¿Existe el archivo?:",
+        os.path.exists("mejor_modelo_resnet50.keras")
     )
+    
+    if os.path.exists("mejor_modelo_resnet50.keras"):
+
+        st.write(
+            "Tamaño:",
+            os.path.getsize("mejor_modelo_resnet50.keras") / 1024 / 1024,
+            "MB"
+        )
+        
+    if os.path.exists("mejor_modelo_resnet50.keras"):
+
+        st.write(
+            "Primeros bytes:"
+        )
+
+        with open(
+            "mejor_modelo_resnet50.keras",
+            "rb"
+        ) as f:
+
+            st.write(
+                f.read(20)
+            )
 
     modelo = tf.keras.models.load_model(
         "mejor_modelo_resnet50.keras"
     )
 
     return modelo
-
-model = cargar_modelo()
 
 def generar_pdf(
 
